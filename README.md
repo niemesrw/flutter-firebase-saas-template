@@ -5,26 +5,17 @@ A modern Flutter/Firebase SaaS template using streaming authentication and real-
 ## Setup & Initialization
 
 ### Dart MCP Server
-Enable the built-in Dart MCP server in VS Code for enhanced AI context:
-
-```json
-{
-    "dart.mcpServer": true
-}
-```
-
-The MCP server activates automatically when you open a Dart project and provides enhanced AI context for development.
+Ensure the Dart VS Code extension is installed for enhanced AI context. The MCP server activates automatically when you open a Dart project and provides enhanced AI context for development.
 
 ### Project Initialization
 
 ```bash
-# Use Dart MCP server to create Flutter project
-# Ask the AI: "Create a new Flutter project using the create_project tool"
+# Use GitHub template to create your repository
+# Click "Use this template" on GitHub
+# Clone your new repository
+git clone https://github.com/yourusername/your-saas-app.git
+cd your-saas-app
 
-# Navigate to your new project
-cd my_saas_app
-
-# Copy template files (pubspec.yaml, analysis_options.yaml, etc.)
 # Install dependencies from pubspec.yaml
 flutter pub get
 
@@ -43,10 +34,13 @@ flutterfire configure
 
 ## Getting Started
 
-1. Enable the Dart MCP server in VS Code settings
-2. Copy the `pubspec.yaml` dependencies to your project
-3. Run `flutter pub get` to install dependencies
-4. Configure Firebase using FlutterFire CLI
-5. Follow the architectural patterns in `.github/copilot-instructions.md`
+1. Install the Dart VS Code extension for enhanced AI context
+2. Use this template to create a new repository on GitHub (click "Use this template")
+3. Clone your new repository locally
+4. Open the project in VS Code
+5. Run `flutter pub get` to install dependencies
+6. Configure Firebase using `flutterfire configure`
+7. Follow the architectural patterns in `.github/copilot-instructions.md`
+8. Ask AI to help build your SaaS features using the established patterns
 
 This template prioritizes real-time streaming data, clean state management with Riverpod, and AI-assisted development.
