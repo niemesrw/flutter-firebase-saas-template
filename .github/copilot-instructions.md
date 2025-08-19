@@ -1,18 +1,21 @@
 # GitHub Copilot Instructions for Flutter/Firebase SaaS Template
 
 ## Project Overview
-This is a Flutter/Firebase SaaS template using streaming authentication and real-time data patterns with Riverpod state management.
+This is a **template repository** for Flutter/Firebase SaaS applications using streaming authentication and real-time data patterns with Riverpod state management. The codebase emphasizes code generation, strict typing, and AI-assisted development.
 
-## Project Initialization
+## Template Usage
+This is NOT a regular Flutter project - it's a GitHub template:
 ```bash
-# Create Flutter project from this template
-flutter create my_saas_app
-cd my_saas_app
+# Don't create a new Flutter project - use the GitHub template instead
+# 1. Click "Use this template" on GitHub
+# 2. Clone your new repository
+git clone https://github.com/yourusername/your-saas-app.git
+cd your-saas-app
 
-# Install dependencies (already defined in pubspec.yaml)
+# 3. Install dependencies (already configured in pubspec.yaml)
 flutter pub get
 
-# Configure Firebase
+# 4. Configure Firebase for your project
 dart pub global activate flutterfire_cli
 flutterfire configure
 ```
@@ -162,10 +165,26 @@ Use the Dart MCP server to initialize project structure and create files:
 - Automate regression testing of critical user paths
 - Validate accessibility and user experience across devices
 
-### Code Generation
-Run after adding new providers:
+## Code Generation Workflow
+**Critical**: This project relies heavily on code generation. After any changes to `@riverpod`, `@freezed`, or `@JsonSerializable` annotated code:
+
 ```bash
-dart run build_runner build
+# Generate all code (Riverpod providers, Freezed classes, JSON serialization)
+dart run build_runner build --delete-conflicting-outputs
+
+# For development with file watching
+dart run build_runner watch --delete-conflicting-outputs
 ```
+
+**Generated files pattern**:
+- `lib/**/*.g.dart` - Riverpod providers and JSON serialization
+- `lib/**/*.freezed.dart` - Immutable data classes
+- These files are excluded from analysis (`analysis_options.yaml`) and git (`.gitignore`)
+
+## Configuration Files Overview
+- `pubspec.yaml` - Stable versions for Flutter 3.35.0+, Dart 3.9.0+
+- `analysis_options.yaml` - Strict linting with `very_good_analysis`
+- `build.yaml` - Code generation configuration for Riverpod and JSON
+- `dart_test.yaml` - Test runner configuration with coverage exclusions
 
 This template prioritizes real-time streaming data, clean state management with Riverpod, and AI-assisted development through the Dart MCP server.
