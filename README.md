@@ -38,9 +38,30 @@ flutterfire configure
 2. Use this template to create a new repository on GitHub (click "Use this template")
 3. Clone your new repository locally
 4. Open the project in VS Code
-5. Run `flutter pub get` to install dependencies
-6. Configure Firebase using `flutterfire configure`
-7. Follow the architectural patterns in `.github/copilot-instructions.md`
-8. Ask AI to help build your SaaS features using the established patterns
+5. **Customize your app identity:**
+   - Update `name` in `pubspec.yaml` from `flutter_saas_template` to your app name
+   - Update `description` in `pubspec.yaml` 
+   - Change bundle ID from `com.example.flutter_saas_template` to your domain (e.g., `com.yourcompany.yourapp`)
+6. Run `flutter pub get` to install dependencies
+7. Configure Firebase using `flutterfire configure`
+8. Follow the architectural patterns in `.github/copilot-instructions.md`
+9. Ask AI to help build your SaaS features using the established patterns
+
+## Customizing Your App
+
+After cloning the template, you'll need to customize it for your specific SaaS app:
+
+### App Identity
+- **App Name**: Update `name` in `pubspec.yaml` 
+- **Description**: Update `description` in `pubspec.yaml`
+- **Bundle ID**: Change from `com.example.flutter_saas_template` to your domain
+  - iOS: Update in `ios/Runner.xcodeproj/project.pbxproj`
+  - Android: Update `applicationId` in `android/app/build.gradle`
+  - Or use: `flutter packages pub run change_app_package_name:main com.yourcompany.yourapp`
+
+### Firebase Project
+- Run `flutterfire configure` to link your own Firebase project
+- This will generate platform-specific Firebase configuration files
+- Update Firestore security rules for your app's data structure
 
 This template prioritizes real-time streaming data, clean state management with Riverpod, and AI-assisted development.
