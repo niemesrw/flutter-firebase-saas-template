@@ -19,6 +19,11 @@ dart pub global activate flutterfire_cli
 # Configure Firebase for new projects
 flutterfire configure
 
+# Initialize Firebase Functions (TypeScript)
+firebase init functions
+# Select TypeScript when prompted
+# Install dependencies: cd functions && npm install
+
 # Add Dart MCP server to Claude Code (for enhanced testing/code execution)
 claude mcp add dart -- dart mcp-server
 ```
@@ -67,6 +72,21 @@ flutter run
 flutter clean
 ```
 
+### Firebase Functions (TypeScript)
+```bash
+# Deploy functions
+firebase deploy --only functions
+
+# Run functions locally
+cd functions && npm run serve
+
+# Build TypeScript functions
+cd functions && npm run build
+
+# Run functions shell for testing
+cd functions && npm run shell
+```
+
 ## Architecture & Key Patterns
 
 ### State Management with Riverpod
@@ -79,7 +99,7 @@ Use Firebase auth streams for real-time authentication state. All Firebase opera
 - Multi-tenant organization access with streaming permissions
 - Subscription & billing status streams
 - Real-time usage metrics
-- Firebase Functions for backend logic (user provisioning, webhooks, notifications)
+- TypeScript Firebase Functions for backend logic (user provisioning, webhooks, notifications)
 
 ### Code Generation Files
 - `lib/**/*.g.dart` - Riverpod providers and JSON serialization

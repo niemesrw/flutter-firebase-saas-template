@@ -110,13 +110,73 @@ Stream<UsageMetrics> usageMetrics(UsageMetricsRef ref) {
 }
 ```
 
-### Firebase Functions Integration
-Use Firebase Functions for SaaS backend logic:
-- User provisioning on signup
-- Stripe webhook handling  
-- Email notifications
-- Usage tracking and aggregation
-- Organization management
+### Firebase Functions Integration (TypeScript)
+**Always use TypeScript for Firebase Functions** to ensure type safety and better developer experience.
+
+Standard Firebase Functions setup:
+```bash
+# Initialize with TypeScript
+firebase init functions
+# Select TypeScript when prompted
+
+# Project structure:
+functions/
+├── src/
+│   ├── index.ts           # Function exports
+│   ├── auth/              # Authentication functions
+│   ├── webhooks/          # Stripe/external webhooks
+│   ├── notifications/     # Email/push notifications
+│   └── utils/             # Shared utilities
+├── package.json
+├── tsconfig.json
+└── .eslintrc.js
+```
+
+Core SaaS Functions in TypeScript:
+```typescript
+// src/auth/onUserCreate.ts
+import { auth } from 'firebase-functions/v1';
+import { getFirestore } from 'firebase-admin/firestore';
+
+export const onUserCreate = auth.user().onCreate(async (user) => {
+  const db = getFirestore();
+  
+  // Create user profile with default organization
+  await db.collection('users').doc(user.uid).set({
+    email: user.email,
+    createdAt: new Date(),
+    organizationId: null,
+    role: 'member',
+  });
+});
+
+// src/webhooks/stripeWebhook.ts
+import { https } from 'firebase-functions/v1';
+import { StripeWebhookEvent } from '../types/stripe';
+
+export const stripeWebhook = https.onRequest(async (req, res) => {
+  const event: StripeWebhookEvent = req.body;
+  
+  switch (event.type) {
+    case 'customer.subscription.created':
+      await handleSubscriptionCreated(event.data.object);
+      break;
+    case 'customer.subscription.updated':
+      await handleSubscriptionUpdated(event.data.object);
+      break;
+  }
+  
+  res.status(200).send('Webhook processed');
+});
+```
+
+Key patterns:
+- User provisioning on signup with typed data models
+- Stripe webhook handling with proper TypeScript interfaces
+- Email notifications using SendGrid/Firebase Extensions
+- Usage tracking and aggregation with Cloud Firestore
+- Organization management with role-based access
+- Background job processing for billing and analytics
 
 ### Security & Access Control
 Implement proper Firestore security rules for multi-tenant access:
